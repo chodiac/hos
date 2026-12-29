@@ -1,0 +1,4 @@
+# samo skoljka sobe kao normale, za linije u fazi "Ideja" (i.png i Ti.png vec imaju samo namestaj). blender -b --factory-startup -P crtezsobe.py -- vk w h 4 96 z | Tz
+import os; H_=os.path.dirname(os.path.abspath(__file__)); t=open(os.path.join(H_,'film.py'),encoding='utf8').read()
+t=t.replace("if z=='i':","if z in 'iz':").replace("o.hide_render=o.type!='CAMERA' and (o not in NAM or o.name.startswith(('obl','l_p','rug','tep')))","o.hide_render=o.type!='CAMERA' and (o not in NAM or o.name.startswith(('obl','l_p','rug','tep')) if z=='i' else o.name not in {x[0].name for x in K if not(tel and x[3]=='plafon')} and o.name.split('.')[0] not in('ram','okv') and o!=DNO)").replace("q=k.box('ravan'","if z=='i': q=k.box('ravan'").replace("q.data.materials.clear()\n","q.data.materials.clear() if z=='i' else None\n")
+__file__=os.path.join(H_,'film.py'); exec(compile(t,__file__,'exec'))

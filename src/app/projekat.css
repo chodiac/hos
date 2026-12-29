@@ -1,0 +1,36 @@
+/* Stranica projekta: pola crtez, pola prostor. --x = dokle je crtez, 0..1 (Pola.tsx); --pocetak i --kraj = put linije na skrol */
+.pola{--pocetak:.0178;--kraj:.56;--x:var(--kraj);--pd:color-mix(in srgb,var(--pb) 66%,#100A06);--z:1;position:relative;background:var(--pd)}.prozor .pola{--z:1.031}
+[data-prikaz="3d"] .pola{height:230svh;--x:var(--pocetak)}
+.po-kadar{position:sticky;top:0;height:100svh;overflow:hidden;container-type:size;--iw:calc(max(100cqw,145.833cqh)*var(--z));--ih:calc(max(100cqh,68.571cqw)*var(--z));--cx:calc(var(--x)*100cqw)}
+.po-slika,.po-crtez,.po-lev,.po-des{position:absolute;inset:0}.po-slika{overflow:hidden}.po-slika img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z))}
+.po-crtez,.po-lev{clip-path:inset(0 calc(100% - var(--cx)) 0 0)}.po-crtez{z-index:1;background:var(--pd);isolation:isolate}.po-crtez::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--pd) 6%,color-mix(in srgb,var(--pd) 80%,#0000) 24%,#0000 44%)}.po-crtez img{mix-blend-mode:screen;opacity:.52;filter:sepia(.35)}
+.po-slika::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--pd) 8%,color-mix(in srgb,var(--pd) 90%,#0000) 27%,color-mix(in srgb,var(--pd) 62%,#0000) 38%,color-mix(in srgb,var(--pd) 34%,#0000) 48%,#0000 60%),linear-gradient(180deg,color-mix(in srgb,var(--esp) 80%,#0000),#0000 22%);animation:pod .7s backwards}
+.po-lev,.po-des{z-index:2;pointer-events:none}.po-des a{pointer-events:auto}
+.po-ime{position:absolute;left:var(--rub);bottom:max(calc(max(18px,3vw) + 84px + 1.4vw),17cqh);z-index:3;margin:0 0 0 -.02em;font:400 clamp(48px,8.6vw,190px)/.94 var(--nas);letter-spacing:-.005em;pointer-events:none;animation:pod .8s .15s backwards}.po-ime span{display:block;white-space:nowrap}.po-ime:focus{outline:none}
+/* recenica stoji na praznom delu crteza; linije oko nje su izbrisane gumicom */
+.po-opis{--l:max(var(--rub),calc(50% + (var(--u) - .5)*var(--iw)));position:absolute;z-index:1;left:var(--l);top:max(112px,calc(50% + (var(--v) - .5)*var(--ih)));max-width:min(15em,calc(var(--kraj)*100cqw - var(--l) - 30px));font-size:clamp(24px,2.4vw,46px);line-height:1.28;text-wrap:balance;background:var(--pd);box-shadow:0 0 22px 18px var(--pd)}
+/* oznake: tacka na predmetu, linija do ivice, natpis na liniji */
+.po-ozn{list-style:none;margin:0;padding:0}.po-ozn li{--tx:calc(50% + (var(--u) - .5)*var(--iw));position:absolute;top:calc(50% + (var(--v) - .5)*var(--ih));height:1.6px;margin-top:-.8px;background:var(--krem);font-size:clamp(16px,1.03vw,24px);line-height:1.35}
+.po-lev li{left:var(--rub);width:calc(var(--tx) - var(--rub))}.po-des li{left:var(--tx);right:var(--rub)}
+.po-ozn li::after{content:"";position:absolute;right:-4.5px;top:-3.7px;width:9px;height:9px;border-radius:50%;background:var(--krem)}.po-des li::after{right:auto;left:-4.5px}
+.po-ozn span{position:absolute;left:0;bottom:5px;white-space:nowrap}.po-lev .po-ozn span{background:var(--pd);padding-right:8px}.po-des .po-ozn span{left:auto;right:0;min-width:calc(100% - 9px);text-shadow:0 0 2px var(--esp),0 0 4px var(--esp),0 0 8px var(--esp),0 0 14px var(--esp)}
+/* podaci na koti */
+.po-des{opacity:clamp(0,(var(--x) - .4)*12,1)}.po-des:focus-within{opacity:1}
+.po-kote{position:absolute;right:var(--rub);bottom:max(calc(max(18px,3vw) + 84px + 1.4vw),17cqh);width:calc((1 - var(--kraj))*100cqw - var(--rub) - 48px);display:grid;gap:14px}
+.projekat .po-kote dl{display:flex;margin:0;align-self:auto}.projekat .po-kote dl div{display:block;flex:1 1 auto;position:relative;padding:22px 10px 0;border:0;text-align:center;white-space:nowrap;line-height:1.3}
+.po-kote div::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-left:1.6px solid var(--krem2);background:linear-gradient(var(--krem2),var(--krem2)) 0 50%/100% 1.6px no-repeat}.po-kote dl div:last-child::before{border-right:1.6px solid var(--krem2)}
+.po-kote dt{font-size:clamp(15px,.9vw,20px)}.po-kote dd{font-size:clamp(16.5px,1.24vw,28px)}.projekat .po-kote dd a{display:inline-block;border-bottom:1.6px solid;position:relative}.po-kote dd a::after{content:"";position:absolute;inset:-22px -8px -10px}
+@media(hover:hover){.po-kote dd a:hover{color:#FFD9AE}}
+/* linija koja se vuce */
+.po-rucka{position:absolute;z-index:4;top:0;bottom:0;left:var(--cx);width:48px;margin-left:-24px;cursor:ew-resize;pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;animation:pod .7s .35s backwards}.po-rucka::before{content:"";position:absolute;left:22.4px;width:3.2px;top:0;bottom:0;background:#FFD9AE}
+.po-rucka svg{position:absolute;left:0;top:46%;width:48px;height:48px;fill:none;stroke:#FFD9AE;stroke-width:2.2;transition:scale .3s var(--izl)}.po-rucka circle{fill:var(--esp)}.po-rucka path{transition:translate .3s var(--izl)}.po-rucka:active svg{scale:.88}@media(hover:hover){.po-rucka:hover svg{scale:1.1}}
+.po-rucka:focus{outline:none}.po-rucka:focus-visible svg{outline:2px solid #FFD9AE;outline-offset:4px;border-radius:50%}
+.pola .pr-vrh{z-index:5}.pola .oznaka{z-index:3}
+/* logo prati kadar dok linija ide, a sklanja se kad naidje sledeci deo */
+[data-pola] .sam header{position:fixed}[data-pola="1"][data-skrol] header{opacity:1;pointer-events:auto}html[data-pola="0"][data-prikaz] :is(.sam,.sam *,body) header{opacity:0!important;pointer-events:none}
+@media(min-aspect-ratio:21/10){.po-ozn .nisko{display:none}.po-ime{margin-bottom:.7vw}}@media(max-aspect-ratio:5/4){.po-ozn{display:none}}
+@media(max-aspect-ratio:85/100){.pola{--pocetak:.075;--kraj:.5;--ty:55svh}[data-prikaz="3d"] .pola{height:185svh}
+ .po-kadar{display:flex;flex-direction:column;padding:0 20px 116px}.po-slika{bottom:auto;height:calc(var(--ty) + 50px)}.po-crtez::after{display:none}.po-slika::after{background:linear-gradient(180deg,color-mix(in srgb,var(--esp) 80%,#0000),#0000 22%)}
+ .po-ime,.po-lev,.po-des,.po-opis,.po-kote{position:relative;inset:auto;z-index:3}.po-ime::before{content:"";position:absolute;z-index:-1;inset:-64px -20px -70svh;background:linear-gradient(180deg,#0000,color-mix(in srgb,var(--pd) 86%,#0000) 62px,var(--pd) 116px)}.po-ime{margin-top:auto;font-size:clamp(44px,14vw,120px)}.po-lev{clip-path:none}.po-opis{max-width:none;margin-top:10px;font-size:clamp(20px,5.9vw,44px);background:none;box-shadow:none}.po-des{opacity:1;margin-top:20px}.po-kote{width:auto;gap:10px}
+ .po-kote dt{font-size:14px}.po-kote dd{font-size:clamp(15px,4.2vw,26px)}.projekat .po-kote dl div{padding:20px 5px 0}.projekat .po-kote .dug{display:grid;grid-template-columns:1fr 1fr;row-gap:10px}.dug div:nth-child(2)::before{border-right:1.6px solid var(--krem2)}
+ .po-rucka{top:142px;bottom:auto;height:calc(var(--ty) - 142px - 12px)}.po-rucka svg{top:calc(50% - 24px)}}

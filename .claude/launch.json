@@ -1,0 +1,26 @@
+{
+ "version": "0.0.1",
+ "configurations": [
+  {
+   "name": "pravac",
+   "runtimeExecutable": "python",
+   "runtimeArgs": [
+    "-m",
+    "http.server",
+    "5341",
+    "--directory",
+    "docs/pravac"
+   ],
+   "port": 5341
+  },
+  {
+   "name": "hos",
+   "runtimeExecutable": "npm",
+   "runtimeArgs": [
+    "run",
+    "dev"
+   ],
+   "port": 5340
+  }
+ ]
+}

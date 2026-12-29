@@ -1,0 +1,35 @@
+node_modules
+.next
+.next-prod
+.next-provera
+.snimci
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.claude/settings.local.json
+
+# stare verzije, samo na disku
+arhiva
+
+# studio: medjurezultati pecenja i probni snimci (prave se skriptama)
+studio/kes
+studio/**/pek*/
+studio/kontakt/film
+studio/kontakt/vk*/
+studio/render
+studio/onama/*.png
+studio/predlozi/ulaz
+studio/**/*.npy
+studio/**/*.npz
+studio/**/*.exr
+studio/**/*.log
+studio/**/*.blend1
+studio/kuca_v1.blend
+__pycache__
+
+# skice i snimci za pregled; dva rendera koristi tools/assets.mjs
+docs/**/*.png
+docs/**/*.jpg
+docs/**/*.mp4
+!docs/pravac/ulaz-render.png
+!docs/pravac/dnevni-render.png

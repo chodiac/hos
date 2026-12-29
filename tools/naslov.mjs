@@ -1,0 +1,8 @@
+// kada je naslov ceo vidljiv, od otvaranja strane. node tools/naslov.mjs [out] ; BASE, W, H
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] })
+const p = await b.newPage(), W = +(process.env.W ?? 1440), H = +(process.env.H ?? 810); await p.setViewport({ width: W, height: H })
+await p.evaluateOnNewDocument(() => { window.__n = []; const f = () => { const s = [...document.querySelectorAll('.pis .sl')], d = document.documentElement.dataset, g = document.querySelector('.uvodni p'); if (s.length && g) { const c = e => getComputedStyle(e), red = [Math.round(performance.now()), d.uvod, s.filter(e => +c(e).fillOpacity > .98).length === s.length && +c(document.querySelector('.pis')).opacity === 1 ? 0 : 1, +(+c(g).opacity).toFixed(2)]; const z = __n.at(-1); if (!z || String(z.slice(1)) !== String(red.slice(1))) __n.push(red) } requestAnimationFrame(f) }; requestAnimationFrame(f) })
+await p.goto((process.env.BASE ?? 'http://localhost:5340') + '/', { waitUntil: 'domcontentloaded' })
+const cilj = [700, 1300, 2000, 2500, 4200, 5600, 7500, 11000]; for (const c of cilj) { const t = await p.evaluate('performance.now()'); if (c > t) await new Promise(r => setTimeout(r, c - t)); await p.screenshot({ path: `${process.argv[2] ?? '.snimci/u'}_${c}.png` }) }
+const n = await p.evaluate('__n'), ceo = n.find(r => r.slice(2, -1).every(v => v === 0) && r.at(-1) === 1), st = {}; n.forEach(r => st[r[1]] ??= r[0]); console.log('ceo naslov i podnaslov vidljivi:', ceo?.[0], 'ms; stanja', JSON.stringify(st)); await b.close()

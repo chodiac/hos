@@ -1,0 +1,4 @@
+import bpy,os,glob
+D=os.path.dirname(os.path.abspath(__file__)); F=sorted(glob.glob(D+'/film/v/*.png')); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; q=s.sequence_editor_create(); st=q.strips.new_image('a',F[0],1,1)
+for f in F[1:]: st.elements.append(os.path.basename(f))
+r=s.render; r.resolution_x,r.resolution_y,r.resolution_percentage=960,540,100; r.fps=24; s.frame_start,s.frame_end=1,len(F); s.view_settings.view_transform='Standard'; r.image_settings.media_type='VIDEO'; r.image_settings.file_format='FFMPEG'; r.ffmpeg.format='MPEG4'; r.ffmpeg.codec='H264'; r.ffmpeg.constant_rate_factor='HIGH'; r.ffmpeg.gopsize=12; r.filepath=os.path.join(D,'../../docs/kontakt/prelaz/film-kamera-se-spusti.mp4'); r.use_file_extension=False; bpy.ops.render.render(animation=True); print('FILM',len(F))
